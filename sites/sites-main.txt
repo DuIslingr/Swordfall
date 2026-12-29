@@ -58,3 +58,18 @@ inline 710067a4c0      #   " after the scene's values
 
 # field of view (src/xc1_fov.h)
 inline 7100058994
+
+# a wider picture (src/xc1_wide.h)
+inline 710065c9c4      # the renderer's camera
+inline 710099e73c      # what counts as visible
+inline 71007b9a38      # the UI's cameras, once a frame
+inline 71007ae4c0      # masks: the part of the screen
+inline 71007ae65c      #   " the way back to the mask
+inline 71006f8100      # the picture in a save
+inline 710079e940      # a piece of the UI, by its kind
+inline 71007a1c48
+inline 71007a3928
+inline 71007a4728
+inline 71007a4888
+inline 71007a76d0
+inline 71007aeaa8

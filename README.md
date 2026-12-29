@@ -31,6 +31,7 @@ program: no emulator. [Meridian](https://github.com/DuIslingr/Meridian) takes th
 - **Sharper shadows** - 1.5x or 2x the original size.
 - **Longer view distance** - characters, enemies and scenery keep their detail up to several times farther away.
 - **[Field of view](#settings)** - up to 1.75x as wide while you play; cutscenes keep their own view.
+- **[Ultrawide](#settings)** - 21:9 and 32:9, or the shape of your window, with menus that keep their own shape.
 - **Effects you can switch off** - depth of field and motion blur, and the outlines of characters.
 - **The game's own graphics settings** - a page "Advanced" lists what the game reads from its graphics file, 173 of them changeable, and applies changes while you play.
 - **[Controls](#controls)** - keyboard, mouse and controllers, your own bindings, gyro and rumble.
@@ -51,7 +52,7 @@ Fixed on the way:
 | Playing | Runs. A crash after about nine minutes with FSR 4 is fixed; no long session since then. The fix for black pictures in saves is not yet confirmed in play. |
 | AMD graphics cards | Tested on a Radeon RX 7900 with Mesa's driver. |
 | NVIDIA and Intel | **Not tested with this version.** Reports are very welcome. |
-| Field of view, shadows, "Advanced" page, rates above 60 | New: built and checked, not yet tried in play. |
+| Field of view, ultrawide, shadows, "Advanced" page, rates above 60 | New: built and checked, not yet tried in play. |
 | Ready-made downloads | None, and there will be none: a finished build contains the game's program in translated form. |
 
 ## What you need
@@ -109,6 +110,7 @@ restart is needed.
 | Shadow resolution | the original, or 1.5x or 2x. More memory, also on the graphics card: about 0.3 and 0.65 GB. From the next start on |
 | View and detail distance | the original, or longer by a factor. Costs graphics card and processor time |
 | Field of view | the original, or 1.1x to 1.75x as wide. Characters get smaller, and more is drawn |
+| Picture shape | 16:9, the shape of the window, 21:9 or 32:9. Menus and the HUD stay in a 16:9 area in the middle, films stay 16:9. Full-screen artwork may be stretched to the sides. A wider picture has no more detail across than before, so raise the output resolution with it |
 | Effects | depth of field, motion blur, outlines: on or off |
 | HDR | off, on or automatic, with the brightness of your screen |
 | Advanced | the game's own graphics settings, by group, with a search. They are kept in `run/graphics_config/changes.txt`, which you can also edit while the game runs |

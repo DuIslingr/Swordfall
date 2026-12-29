@@ -5,6 +5,7 @@
 #include "nxrt/monolith/archives.h"
 #include "nxrt/monolith/picture.h"
 #include "../xc1_fov.h"
+#include "../xc1_wide.h"
 #include "../xc1_shadows.h"
 #include "nxrt/services.h"
 
@@ -68,8 +69,8 @@ void title_defaults(services::TitleProfile& p) {
 
 const play::GameDefaults& play_defaults() {
     static constexpr monolith::picture::Rows picture = monolith::picture::rows("xc1");
-    static constexpr play::GameChoice choices[] = {picture.choices[0], xc1::shadows::kRow, xc1::fov::kRow};
-    static const play::GameDefaults defaults = {.toggles = picture.toggles, .toggle_count = 4, .choices = choices, .choice_count = 3};
+    static constexpr play::GameChoice choices[] = {picture.choices[0], xc1::shadows::kRow, xc1::fov::kRow, xc1::wide::kRow};
+    static const play::GameDefaults defaults = {.toggles = picture.toggles, .toggle_count = 4, .choices = choices, .choice_count = 4};
     return defaults;
 }
 

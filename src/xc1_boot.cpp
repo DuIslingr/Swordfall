@@ -30,6 +30,7 @@
 #include "nxrt/diag.h"
 #include "nxrt/monolith/frame.h"
 #include "xc1_fov.h"
+#include "xc1_wide.h"
 #include "xc1_picture.h"
 #include "xc1_graphics_config.h"
 #include "xc1_shadows.h"
@@ -543,9 +544,10 @@ void LiveInput::live(nxrt::hid::InputSnapshot &out) {
         POINT pt{};
         RECT rc{};
         if (in.ours && ::GetCursorPos(&pt) && ::ScreenToClient(static_cast<HWND>(own), &pt) && ::GetClientRect(static_cast<HWND>(own), &rc)) {
-            // the picture is 16:9 in the middle of the window
+            // the menus are in a 16:9 area in the middle of the window
             const float cw = static_cast<float>(rc.right - rc.left), ch = static_cast<float>(rc.bottom - rc.top);
-            const float pw = (std::min)(cw, ch * 16.0f / 9.0f), ph = pw * 9.0f / 16.0f;
+            float pw = 0, ph = 0;
+            nxrt::nvn::menu_area(cw, ch, &pw, &ph);
             if (pw > 0) {
                 in.x = (static_cast<float>(pt.x) - (cw - pw) * 0.5f) / pw;
                 in.y = (static_cast<float>(pt.y) - (ch - ph) * 0.5f) / ph;
@@ -2844,6 +2846,7 @@ int main(int argc, char **argv) {
     xc1::picture::install(main_base);   // view distance, depth of field, motion blur
     xc1::shadows::install(main_base);   // shadow resolution
     xc1::fov::install(main_base);
+    xc1::wide::install(main_base);
     xc1::graphics_config::install(main_base);   // the settings menu's "Advanced" page
     xc1::frame_rate::install(main_base);   // above 60 fps
     xc1::save_picture::install(main_base);
