@@ -54,3 +54,6 @@ inline 71006767e8      # the file was read
 inline 71006782e8      # a new view
 entryhook 710067a2c0   # a view, every frame
 inline 710067a4c0      #   " after the scene's values
+
+# field of view (src/xc1_fov.h)
+inline 7100058994

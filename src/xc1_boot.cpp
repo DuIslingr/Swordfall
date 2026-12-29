@@ -29,6 +29,7 @@
 #include "nxrt/config.h"
 #include "nxrt/diag.h"
 #include "nxrt/monolith/frame.h"
+#include "xc1_fov.h"
 #include "xc1_picture.h"
 #include "xc1_graphics_config.h"
 #include "xc1_shadows.h"
@@ -2842,6 +2843,7 @@ int main(int argc, char **argv) {
     nxrt::monolith::frame::install(main_base, {.frame_wait = 0x979680, .gpu_load = 0x972d90, .job_wait = {0x9b1cd0, 0x9b1fa8}});   // low latency, dynamic resolution, waiting threads
     xc1::picture::install(main_base);   // view distance, depth of field, motion blur
     xc1::shadows::install(main_base);   // shadow resolution
+    xc1::fov::install(main_base);
     xc1::graphics_config::install(main_base);   // the settings menu's "Advanced" page
     xc1::frame_rate::install(main_base);   // above 60 fps
     xc1::save_picture::install(main_base);
