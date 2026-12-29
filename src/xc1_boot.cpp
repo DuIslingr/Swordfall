@@ -29,6 +29,7 @@
 #include "nxrt/config.h"
 #include "nxrt/diag.h"
 #include "nxrt/monolith/frame.h"
+#include "nxrt/monolith/regions.h"
 #include "xc1_fov.h"
 #include "xc1_wide.h"
 #include "xc1_picture.h"
@@ -2523,6 +2524,8 @@ int main(int argc, char **argv) {
     if (!nxrt::config_has("latency", "pace")) nxrt::config_set("latency", "pace", "present");
     // What the settings menu shows until the player chooses.
     if (!nxrt::config_has("upscale", "render_quality")) nxrt::config_set("upscale", "render_quality", "native");
+    // scenery that fades by leaving out dots: one dot is one pixel of the picture, not one of the console's. Before anything reads shaders.
+    if (!nxrt::config_has("nvn", "dither_per_pixel")) nxrt::config_set("nvn", "dither_per_pixel", "true");
     nxrt::play::load();
     const nxrt::play::DisplayConfig play_disp = nxrt::play::display();
     // ---- graphics: window (default) or headless; the NVN back end replays the game's command lists on Vulkan ----
@@ -2842,6 +2845,7 @@ int main(int argc, char **argv) {
     g_rtld_base = module_base("rtld");
 
     // This port's own hooks. The block below is XC2's and is not compiled.
+    nxrt::monolith::regions::install(main_base, {{0x9bafc8, 9}, {0x9bb5cc, 9}});   // the file threads share memory regions: crashes at start
     nxrt::monolith::frame::install(main_base, {.frame_wait = 0x979680, .gpu_load = 0x972d90, .job_wait = {0x9b1cd0, 0x9b1fa8}});   // low latency, dynamic resolution, waiting threads
     xc1::picture::install(main_base);   // view distance, depth of field, motion blur
     xc1::shadows::install(main_base);   // shadow resolution

@@ -73,3 +73,7 @@ inline 71007a4728
 inline 71007a4888
 inline 71007a76d0
 inline 71007aeaa8
+
+# memory regions always use their mutex (nxrt/monolith/regions.h)
+inline 71009bafc8
+inline 71009bb5cc
