@@ -1,8 +1,8 @@
-# XC1-Meridian
+# Swordfall
 
 **An unofficial port of Xenoblade Chronicles: Definitive Edition to Linux, built from your own copy of the game.**
 
-XC1-Meridian translates the program in your own dump of the Switch 2 Edition into C++, once, on your computer, and builds it into a native
+Swordfall translates the program in your own dump of the Switch 2 Edition into C++, once, on your computer, and builds it into a native
 program: no emulator. [Meridian](https://github.com/DuIslingr/Meridian) takes the place of the console. [What it adds](#what-it-adds) is below.
 
 > **Work in progress.** It runs on Linux only, and you build it yourself: see [Project status](#project-status).
@@ -74,7 +74,7 @@ Fixed on the way:
 1. Get this repository, and Meridian inside it at the version it was made with:
 
    ```bash
-   git clone <this repository> XC1-Meridian && cd XC1-Meridian
+   git clone https://github.com/DuIslingr/Swordfall.git && cd Swordfall
    git clone https://github.com/DuIslingr/Meridian meridian && git -C meridian checkout $(cat MERIDIAN)
    ```
 2. Install the Python packages of the translator:
