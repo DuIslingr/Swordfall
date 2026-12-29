@@ -1,0 +1,4 @@
+# What the scripts need to know about this game.
+GAME=xc1
+MODULES="main sdk subsdk0 subsdk1 subsdk2 subsdk3 rtld"
+BUILD_ID=bb7b2f62784f5faa1282aa5f5c61ef168763dcd7      # of the game's "main": the version this port is made for

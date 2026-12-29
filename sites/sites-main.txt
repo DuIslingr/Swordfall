@@ -1,0 +1,56 @@
+# Hook sites for main (Switch 2 Edition). Every line is an address the lifter turns into a hook; no game bytes are here.
+
+# zlib's inner loop, on the host (nxrt/zlib_fast.h)
+entryhook 71009cb7e0
+
+# the picture in a save (src/xc1_save_picture.h)
+inline 71006f7f68
+entryhook 71007ae8c0
+
+# the main loop (nxrt/monolith/frame.h)
+entryhook 7100979680   # the frame wait
+entryhook 7100972d90   # "GPU load in percent", for the dynamic resolution
+inline 71009b1cd0      # waiting for the job system
+inline 71009b1fa8      #   "
+
+# view distance, depth of field, motion blur, outlines (src/xc1_picture.h)
+inline 71006bae30
+inline 71006bc150
+inline 710073e710
+inline 710073e86c
+inline 710073f804
+inline 7100740a80
+inline 7100740c88
+inline 71006bb5bc
+inline 71006bc338
+inline 71006bf064
+inline 71006b1ab8
+inline 71006f221c
+inline 71006ef694
+inline 71006f2230
+inline 71006f2238
+inline 71006d33dc
+
+# 90 and 120 fps, and what counts frames (src/xc1_frame_rate.h)
+entryhook 710098ba00   # the refresh period
+inline 7100677d18      # the frame's length
+inline 7100677dc0      # the light follows the time of day
+inline 710044907c      # frames without getting anywhere
+inline 71004490f4      #   "
+entryhook 7100604f80   # the menus' buttons
+inline 710069004c      # the light changes to a new place's
+entryhook 71005a6220   # a cutscene begins
+entryhook 71005a6380   #   " ends
+
+# shadow resolution (src/xc1_shadows.h)
+inline 71006f9b08
+inline 71006f9b44
+inline 71006efef8
+inline 71006effe8
+inline 71006f00e4
+
+# the game's graphics settings (src/xc1_graphics_config.h)
+inline 71006767e8      # the file was read
+inline 71006782e8      # a new view
+entryhook 710067a2c0   # a view, every frame
+inline 710067a4c0      #   " after the scene's values
