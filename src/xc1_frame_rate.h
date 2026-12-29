@@ -77,9 +77,7 @@ inline int on_buttons(::Ctx* c, uint64_t, void*) {
     return 0;
 }
 
-// The part of the way for this frame: `part` = 1 / what is left, `speed` = the frame's length as the rest counts it.
-inline float blend_part(float part, float speed) { return part > 0.0f && part < 1.0f && speed > 0.0f && speed < 1.0f ? part * speed : part; }
-inline void on_light(::Ctx* c, uint64_t, void*) { c->v[0].f[0] = blend_part(c->v[0].f[0], f32_at(c->x[20] + 0x38f4)); }
+inline void on_light(::Ctx* c, uint64_t, void*) { c->v[0].f[0] = rate::part_of_rest(c->v[0].f[0], f32_at(c->x[20] + 0x38f4)); }
 
 inline int on_cutscene(::Ctx*, uint64_t, void* begins) {
     g_cutscene.store(begins != nullptr, std::memory_order_relaxed);

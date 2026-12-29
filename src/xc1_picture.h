@@ -11,6 +11,7 @@ inline constexpr nxrt::monolith::picture::Place kPlaces[] = {
     {0x6bb5bc, Kind::Sum10}, {0x6bc338, Kind::Sum10},   // scenery
     {0x6bf064, Kind::Sum21},   // scenery
     {0x6b1ab8, Kind::Area0},   // characters, enemies and objects
+    {0x6b0504, Kind::Area0},   // whether the textures of something this small are loaded
     {0x6f221c, Kind::BlurX8}, {0x6ef694, Kind::BlurX8},   // motion blur: the update, then the flag for the shaders
     {0x6f2230, Kind::FieldX9}, {0x6f2238, Kind::FieldX9},   // depth of field: the scene, then a menu
     {0x6d33dc, Kind::OutlineS0},   // outlines
