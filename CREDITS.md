@@ -6,7 +6,7 @@ This repository starts with a single commit. What it is made from has a history 
 |---|---|---|
 | [leitoga/XC1-PC-PORT](https://github.com/leitoga/XC1-PC-PORT) | GPL-3.0 | the port this began as, at 62966adeb3: `src/`, `sites/`, `lift/`, the settings files |
 | [weile10000/xc2-ns2-recomp](https://github.com/weile10000/xc2-ns2-recomp) and its contributors | GPL-3.0-or-later | what `src/xc1_boot.cpp` and the hook places of `sdk` come from |
-| [DuIslingr/XC1-PC-PORT](https://github.com/DuIslingr/XC1-PC-PORT) | GPL-3.0 | the fork in which it was moved to Meridian, at 32407b3f70 |
+| DuIslingr/XC1-PC-PORT (no longer online) | GPL-3.0 | the fork in which it was moved to Meridian, at 32407b3f70 |
 | [seedds/nxnative](https://github.com/seedds/nxnative) and its contributors | MIT | the Opus decoder's place, `src/x1_opus301.cpp`, and the idea of `x1_audio301.cpp` |
 | [masagrator/xc1fsr](https://github.com/masagrator/xc1fsr) | GPL-2.0: facts and ideas, no code | which parts of the game count frames instead of time |
 | [MaxLastBreath/nx-optimizer](https://github.com/MaxLastBreath/nx-optimizer) | CC BY-NC 2.0: facts and ideas, no code | the idea of a field of view setting |
