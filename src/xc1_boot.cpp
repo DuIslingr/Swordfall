@@ -11,6 +11,7 @@
 // Graphics is off in this build ([boot] nvn = 0): the goal is the first SVC / host_import, not a frame.
 //
 //   xc2_boot --exefs DIR [--link host|rtld] [--max-seconds N] [--log FILE]
+#include "nxrt/audio_stream.h"
 #ifdef _WIN32
 #include <windows.h>
 #else
@@ -80,7 +81,6 @@
 
 extern "C" {
 void xc1_opus301_install();    // x1_opus301.cpp: hardware Opus -> the sdk's software OpusDecoder (HANDOVER 90)
-void xc1_audio301_install();   // x1_audio301.cpp: nn::audio OutputStream -> the runtime's audio sink (HANDOVER 90)
 #ifndef XC1_RT_DLL
 // The lifted modules live in the player's exe, not in this DLL: see xc1_modules.h.
 extern const NxModule nxmod_main, nxmod_sdk, nxmod_subsdk0, nxmod_rtld;
@@ -2758,17 +2758,14 @@ int main(int argc, char **argv) {
     // The guest rtld relocates the images itself; when we skip it (host link + direct entry) the host's relocation must stay.
     nxrt::config_set("boot", "guest_relinks", (link == "host" && entry_mode == "rtld" && !addr_override) ? "1" : "0");
     nxrt::config_set("process", "program_id", "0x0100FF500E34A000");
-    // The "Switch 2 Edition" runs the Switch 1 graphics stack (NVN 3.5.0, Maxwell shaders), so its GPU memory
-    // keeps Tegra X1 GOB order: with the Switch 2 order every block-linear texture is scrambled (the 16^3 colour
-    // LUT came out green and turned the whole scene cyan - HANDOVER section 15).
+    // The game asks its device for Switch 1's byte order in textures (device flag 0x10000), and the runtime follows; this says it once more.
     nxrt::config_set("nvn", "gob_switch1", "1");
     // Pacing. The game steps its logic 30 times a second but presents as fast as the host runs (48.9 fps here), so an animated layer
     // (the cloud sea) is sampled at 30 Hz and shown at 48.9 Hz: the cadence never divides, and the eye reads that as judder. The
     // console paces such a title by its present interval; XC2 never asks for one, so [nvn] present_interval_hz supplies the rate and
     // the frame limiter (above) holds it. NXRT_NVN_PRESENT_INTERVAL_HZ=0 turns pacing off, =60 asks for 60.
     if (!nxrt::config_has("nvn", "present_interval_hz")) nxrt::config_set("nvn", "present_interval_hz", "30");
-    if (!nxrt::config_has("system", "language")) nxrt::config_set("system", "language", "AmericanEnglish");
-    // The game's own languages (an older launch.env listed American English, which crashes the Event Theater); env wins over config_set.
+    // The language: the player's pick, else the system's; of those the game has (American English is not one, and crashes the Event Theater).
     _putenv_s("NXRT_TITLE_SUPPORTED_LANGUAGES", "Japanese,BritishEnglish,French,German,Italian,Spanish,Chinese,Taiwanese,Korean,SimplifiedChinese,TraditionalChinese");
     if (!nxrt::config_has("system", "region")) nxrt::config_set("system", "region", "USA");
     // F11 (see LiveInput) traces the next frame; with this default the trace also writes every sampled texture's prepared
@@ -3251,7 +3248,7 @@ int main(int argc, char **argv) {
 #endif
     // XC1_301_OPUS=1: the hardware Opus decoder replaced by the SDK's own software one (x1_opus301.cpp, HANDOVER 90).
     if (std::getenv("XC1_301_OPUS")) xc1_opus301_install();
-    if (std::getenv("XC1_301_AUDIO")) xc1_audio301_install();
+    if (std::getenv("XC1_301_AUDIO")) nxrt::audio::install_output_streams();
     nxrt::read_code_ahead();
     // The game reaches NVN only through `nvnBootstrapLoader` (an sdk export): force it to the host NVN shell.
     nxrt::module_override_symbol("nvnBootstrapLoader");
